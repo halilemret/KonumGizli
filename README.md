@@ -1,15 +1,5 @@
 # Konum-Gizli 📱
 
-Modern React Native uygulaması - Expo Router tabanlı cross-platform mobil uygulama.
-
-## 🚀 Özellikler
-
-- ⚡ Expo Router ile file-based routing
-- 📱 iOS, Android ve Web desteği
-- 🎨 Modern UI bileşenleri
-- 🔧 TypeScript desteği
-- 🎭 Dark/Light mode desteği
-- 📦 React Native Reanimated ile gelişmiş animasyonlar
 
 ## 📋 Gereksinimler
 
