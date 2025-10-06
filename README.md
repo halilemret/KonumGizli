@@ -1,50 +1,231 @@
-# Welcome to your Expo app 👋
+# Konum-Gizli 📱
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Modern React Native uygulaması - Expo Router tabanlı cross-platform mobil uygulama.
 
-## Get started
+## 🚀 Özellikler
 
-1. Install dependencies
+- ⚡ Expo Router ile file-based routing
+- 📱 iOS, Android ve Web desteği
+- 🎨 Modern UI bileşenleri
+- 🔧 TypeScript desteği
+- 🎭 Dark/Light mode desteği
+- 📦 React Native Reanimated ile gelişmiş animasyonlar
 
-   ```bash
-   npm install
-   ```
+## 📋 Gereksinimler
 
-2. Start the app
+Projeyi çalıştırmak için aşağıdaki araçların yüklü olması gerekmektedir:
 
-   ```bash
-   npx expo start
-   ```
+- **Node.js** (v18 veya üzeri)
+- **npm** veya **yarn**
+- **Expo CLI**: `npm install -g @expo/cli`
+- **Git**
 
-In the output, you'll find options to open the app in a
+### Mobil Geliştirme İçin Ek Gereksinimler:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+#### iOS Geliştirme:
+- **macOS** işletim sistemi
+- **Xcode** (App Store'dan)
+- **iOS Simulator**
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+#### Android Geliştirme:
+- **Android Studio**
+- **Android SDK**
+- **Android Emulator** veya fiziksel Android cihaz
 
-## Get a fresh project
+## 🛠️ Kurulum
 
-When you're ready, run:
+### 1. Projeyi Klonlayın
 
 ```bash
-npm run reset-project
+git clone https://github.com/halilemret/KonumGizli.git
+cd Konum-Gizli
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Bağımlılıkları Yükleyin
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+veya
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+yarn install
+```
 
-## Join the community
+### 3. Uygulamayı Başlatın
 
-Join our community of developers creating universal apps.
+```bash
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Bu komut Expo geliştirme sunucusunu başlatır ve size aşağıdaki seçenekleri sunar:
+
+## 📱 Uygulamayı Çalıştırma
+
+### Expo Go ile Test Etme (En Kolay Yöntem)
+
+1. **Expo Go** uygulamasını cihazınıza indirin:
+   - [iOS App Store](https://apps.apple.com/app/expo-go/id982107779)
+   - [Google Play Store](https://play.google.com/store/apps/details?id=host.exp.exponent)
+
+2. Terminal'de `npx expo start` komutunu çalıştırın
+
+3. QR kodu Expo Go uygulaması ile tarayın
+
+### Geliştirme Ortamında Çalıştırma
+
+#### iOS Simulator:
+```bash
+npx expo start --ios
+```
+
+#### Android Emulator:
+```bash
+npx expo start --android
+```
+
+#### Web Tarayıcısı:
+```bash
+npx expo start --web
+```
+
+## 🏗️ Proje Yapısı
+
+```
+Konum-Gizli/
+├── app/                    # Expo Router sayfaları
+│   ├── _layout.tsx        # Ana layout
+│   └── index.tsx          # Ana sayfa
+├── components/            # Yeniden kullanılabilir bileşenler
+│   ├── ui/               # UI bileşenleri
+│   └── ...
+├── assets/               # Statik dosyalar (resimler, iconlar)
+├── constants/            # Sabitler ve konfigürasyon
+├── hooks/               # Custom React hooks
+└── scripts/             # Yardımcı scriptler
+```
+
+## 🎯 Geliştirme
+
+### Yeni Sayfa Ekleme
+
+Expo Router file-based routing kullandığı için yeni sayfa eklemek için:
+
+1. `app/` klasörü altında yeni bir dosya oluşturun
+2. React bileşeni export edin
+3. Otomatik olarak route oluşturulacaktır
+
+Örnek: `app/profile.tsx` → `/profile` route'u
+
+### Bileşen Geliştirme
+
+Yeni bileşenler `components/` klasörü altında oluşturun:
+
+```typescript
+// components/MyComponent.tsx
+interface MyComponentProps {
+  title: string
+}
+
+export function MyComponent({ title }: MyComponentProps) {
+  return (
+    <div>
+      <h1>{title}</h1>
+    </div>
+  )
+}
+```
+
+## 📝 Mevcut Scriptler
+
+```bash
+npm run start        # Expo geliştirme sunucusunu başlat
+npm run android      # Android'de çalıştır
+npm run ios          # iOS'ta çalıştır  
+npm run web          # Web'de çalıştır
+npm run lint         # ESLint ile kod kontrolü
+npm run reset-project # Projeyi sıfırla
+```
+
+## 🔧 Yapılandırma
+
+### Environment Variables
+
+Gerekirse `.env` dosyası oluşturun:
+
+```bash
+# .env
+EXPO_PUBLIC_API_URL=https://api.example.com
+```
+
+### TypeScript
+
+Proje tam TypeScript desteği ile gelir. Tip tanımları `expo-env.d.ts` dosyasında bulunur.
+
+## 🚀 Production Build
+
+### Web için Build:
+
+```bash
+npx expo export --platform web
+```
+
+### Mobil için Build:
+
+```bash
+# iOS
+eas build --platform ios
+
+# Android  
+eas build --platform android
+```
+
+## 🤝 Katkıda Bulunma
+
+1. Bu repository'yi fork edin
+2. Feature branch oluşturun (`git checkout -b feature/amazing-feature`)
+3. Değişikliklerinizi commit edin (`git commit -m 'Add amazing feature'`)
+4. Branch'inizi push edin (`git push origin feature/amazing-feature`)
+5. Pull Request oluşturun
+
+## 📚 Faydalı Kaynaklar
+
+- [Expo Documentation](https://docs.expo.dev/)
+- [Expo Router Documentation](https://expo.github.io/router/)
+- [React Native Documentation](https://reactnative.dev/)
+- [TypeScript Documentation](https://www.typescriptlang.org/)
+
+## 🐛 Sorun Giderme
+
+### Yaygın Sorunlar:
+
+**Metro bundler hatası:**
+```bash
+npx expo start --clear
+```
+
+**Node modules sorunu:**
+```bash
+rm -rf node_modules
+npm install
+```
+
+**iOS Simulator açılmıyor:**
+```bash
+npx expo start --ios --simulator
+```
+
+## 📄 Lisans
+
+Bu proje [MIT License](LICENSE) altında lisanslanmıştır.
+
+## 👥 İletişim
+
+Sorularınız için:
+- GitHub Issues açabilirsiniz
+- [Expo Discord](https://chat.expo.dev/) topluluğuna katılabilirsiniz
+
+---
+
+**Not:** Bu proje geliştirme aşamasındadır. Production kullanımı için ek testler ve optimizasyonlar gerekebilir.
