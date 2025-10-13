@@ -16,6 +16,11 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="game_lobby" options={{ title: "Lobi" }} />
+        <Stack.Screen name="rules" options={{ title: "Kurallar" }} />
+        <Stack.Screen name="settings" options={{ title: "Ayarlar" }} />
+        <Stack.Screen name="places" options={{ title: "Mekanlar" }} />
+        <Stack.Screen name="role_cards" options={{ title: "Rol Kartları" }} />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>

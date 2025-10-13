@@ -1,17 +1,31 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet, View, Text} from 'react-native';
-import { Link } from 'expo-router';
+import { useRouter } from 'expo-router';
+import { Button, Text, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 
 export default function Index() {
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text style={{ fontSize: 20, fontWeight: 'bold', color: 'red' }}>Hello World</Text>
-    </View>
+  const router = useRouter();
 
+  return (
+    <View>
+      <Text>Merhaba Dünya!</Text>
+
+      <Button
+        title="Yeni Oyun"
+        onPress={() => router.push('/game_lobby')}
+      />
+      <Button
+        title="Kurallar"
+        onPress={() => router.push('/rules')}
+      />
+      <Button
+        title="Mekanlar"
+        onPress={() => router.push('/places')}
+      />
+      <Button
+        title="Ayarlar"
+        onPress={() => router.push('/settings')}
+      />
+    </View>
   );
 }
 
