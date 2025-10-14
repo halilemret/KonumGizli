@@ -34,7 +34,7 @@ export default function Index()
             </View>
          </RadioButton.Group>
 
-         <Button title="Başla" onPress={() => router.push('/role_cards')} />
+         <Button title="Başla" onPress={() => router.push('/on_game_screen')} />
 
         </View>
     );
