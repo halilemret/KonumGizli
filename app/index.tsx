@@ -13,7 +13,7 @@ export default function Index() {
     <SafeAreaView style={styles.container}>
       
       {/* İsteğe bağlı: Oyunun logosu veya ana başlığı buraya gelebilir */}
-      <Text style={styles.appTitle}>Konum Gizli</Text> 
+      <Text style={styles.appTitle}>Konum Gizli.</Text> 
 
       <View style={styles.menuContainer}>
         
