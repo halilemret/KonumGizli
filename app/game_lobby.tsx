@@ -5,13 +5,13 @@ import { useEffect, useState } from 'react';
 import {
     Alert,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     TextInput,
     View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 // Tasarımdaki kalem ikonu için MaterialIcons'u kullanacağız
 import { Entypo, MaterialIcons } from '@expo/vector-icons';
 
@@ -186,10 +186,11 @@ export default function GameSetupScreen() {
               <Text style={styles.durationText}>{value} DAKİKA</Text>
               {/* Sadece seçili olanda oku (arrow) göster */}
               {sure === value && (
-                <Entypo
-                  name="chevron-down"
-                  size={22}
-                  color={colors.textDark}
+                <MaterialIcons
+                  name="check-circle"
+                  size={24}
+                  color="#4A5D5A"
+                  style={styles.checkmarkIcon}
                 />
               )}
             </Pressable>
@@ -315,8 +316,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    
   },
   durationRowSelected: {
+    borderColor: '#014441',
     // Seçili olanın özel bir stili yok gibi görünüyor,
     // Sadece ok (arrow) ekleniyor.
   },
@@ -325,6 +328,9 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: colors.textDark,
     // MENTOR NOTU: Buraya özel fontunuzu (fontFamily) eklemelisiniz
+  },
+  checkmarkIcon: {
+    marginLeft: 10,
   },
   // Başlat Butonu Stilleri
   startButton: {

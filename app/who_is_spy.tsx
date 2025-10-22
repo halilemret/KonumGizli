@@ -5,12 +5,12 @@ import { useMemo, useState } from 'react';
 import {
     Alert,
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
     View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 // Tasarımdan çıkardığımız renk paleti
 const colors = {
@@ -82,6 +82,7 @@ export default function FalseSpy1Screen() { // Fonksiyon adını da dosya adıyl
           return (
             <View style={styles.playerRow} key={index}>
               <Text style={styles.playerName}>{playerName}</Text>
+             
               
               <Pressable
                 style={[
